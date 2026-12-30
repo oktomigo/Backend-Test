@@ -1,0 +1,242 @@
+{
+  "info": {
+    "_postman_id": "81a04485-57ad-4234-946a-a974ef56dfe7",
+    "name": "BIOSKOP API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61121900",
+    "_collection_link": "https://go.postman.co/collection/61121900-81a04485-57ad-4234-946a-a974ef56dfe7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API 1 - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const res = pm.response.json();",
+              "    pm.environment.set(\"token\", res.data.token);",
+              "    console.log(\"Token tersimpan:\", res.data.token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"budi@example.com\",\r\n  \"password\": \"User123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API 2 — INSERT DATA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id_bioskop\":     \"BSKP001\",\r\n  \"id_studio\":      \"STDO001\",\r\n  \"id_film\":        \"FILM002\",\r\n  \"tanggal_tayang\": \"2027-01-15\",\r\n  \"waktu_mulai\":    \"19:00:00\",\r\n  \"harga_tiket\":    75000,\r\n  \"status\":         \"aktif\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/jadwal",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jadwal"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API 2 — UPDATE DATA",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id_bioskop\":     \"BSKP001\",\r\n  \"id_studio\":      \"STDO001\",\r\n  \"id_film\":        \"FILM001\",\r\n  \"tanggal_tayang\": \"2026-12-30\",\r\n  \"waktu_mulai\":    \"10:00:00\",\r\n  \"harga_tiket\":    70000,\r\n  \"status\":         \"aktif\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/jadwal/JDWL001",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jadwal",
+            "JDWL001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API 2 — SELECT DATA BY ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/jadwal/JDWL001",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jadwal",
+            "JDWL001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API 2 — SELECT DATA",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/jadwal",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jadwal"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API 2 — DELETE DATA",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/jadwal/JDWL001",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jadwal",
+            "JDWL001"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
